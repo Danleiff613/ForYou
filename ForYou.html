@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Para Você 💜</title>
+  <meta name="description" content="Uma página fofa" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    :root{
+      --bg1: #fff0ff;
+      --bg2: #ffe6ff;
+      --accent: #8d2aff;
+      --accent-2: #b36cff;
+      --card: #fff6ff;
+      --btn-bg: #ffe9ff;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(135deg,var(--bg1), var(--bg2));
+      color: var(--accent);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+
+    .app{
+      width:100%;
+      max-width:420px;
+      border-radius:20px;
+      background:linear-gradient(180deg,var(--card), rgba(255,243,255,0.9));
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+
+    header{display:flex;align-items:center;gap:14px}
+    .logo{font-size:30px}
+    h1{margin:0;font-size:1.5rem;color:var(--accent);font-weight:600}
+    p.lead{margin:6px 0 18px;color:var(--accent-2);font-size:0.95rem}
+
+    nav{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+    .btn{
+      background:var(--btn-bg);
+      border:1px solid rgba(179,108,255,0.35);
+      color:var(--accent);
+      padding:12px 16px;
+      border-radius:14px;
+      font-size:1rem;
+      cursor:pointer;
+      box-shadow:0 6px 18px rgba(139,20,255,0.08);
+      transition:transform .18s ease, box-shadow .18s ease;
+      text-align:center;
+    }
+    .btn:active{transform:scale(.99)}
+    .btn:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(139,20,255,0.12)}
+
+    main{margin-top:18px}
+    .page{display:none}
+    .page.active{display:block}
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,250,255,0.95));
+      border-radius:14px;
+      padding:18px;
+      box-shadow:0 8px 22px rgba(0,0,0,0.06);
+    }
+
+    /* Mensagens */
+    #messageBox{min-height:64px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;padding:8px 12px}
+
+    /* Abraço */
+    .hug{font-size:72px;display:flex;align-items:center;justify-content:center}
+    .hug-anim{display:inline-block;transform-origin:center;animation:hug 1.5s infinite ease-in-out}
+    @keyframes hug{0%{transform:scale(1)}50%{transform:scale(1.14)}100%{transform:scale(1)}}
+
+    /* Gatinho */
+    .kitty{font-size:72px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .kittyMsg{min-height:56px;text-align:center;padding-top:8px}
+
+    .footer{margin-top:16px;text-align:center;font-size:0.85rem;color:var(--accent-2)}
+
+    /* Responsive */
+    @media (max-width:420px){
+      .app{padding:18px;border-radius:16px}
+      h1{font-size:1.35rem}
+      .btn{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="app" role="application">
+    <header>
+      <div class="logo">💌</div>
+      <div>
+        <h1>Escolha uma opção :)</h1>
+      </div>
+    </header>
+
+    <main>
+      <!-- Home -->
+      <section id="home" class="page active">
+        <div class="card">
+          <nav>
+            <button class="btn" data-target="frases">Frases para você</button>
+            <button class="btn" data-target="abraco">Um abraço virtual</button>
+            <button class="btn" id="ytBtn">Descubra a música que me lembra você!</button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- Frases -->
+      <section id="frases" class="page">
+        <div class="card">
+          <h2 style="margin-top:0;color:var(--accent)">Clique para receber uma mensagem</h2>
+          <div id="messageBox">Clique no botão abaixo 💜</div>
+          <div style="display:flex;gap:10px;justify-content:center;margin-top:14px">
+            <button class="btn" id="newMsgBtn">Nova mensagem</button>
+            <button class="btn" data-target="home">Voltar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Abraço -->
+      <section id="abraco" class="page">
+        <div class="card" style="text-align:center">
+          <h2 style="margin-top:0;color:var(--accent)">Um abraço bem quentinho</h2>
+          <div class="hug"><span class="hug-anim">🤗</span></div>
+          <p style="margin-top:10px;color:var(--accent-2)">Sinta-se abraçada agora. mesmo de "longe", eu te mando carinho.</p>
+          <div style="margin-top:14px;display:flex;gap:10px;justify-content:center">
+            <button class="btn" data-target="home">Voltar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gatinho -->
+      <section id="gato" class="page">
+        <div class="card" style="text-align:center">
+          <h2 style="margin-top:0;color:var(--accent)">Seu gatinho</h2>
+          <div class="kitty" id="kitty">🐱</div>
+          <div class="kittyMsg" id="kittyMsg">Toque no gatinho para ele falar com você.</div>
+          <div style="margin-top:14px;display:flex;gap:10px;justify-content:center">
+            <button class="btn" id="petBtn">Fazer carinho</button>
+            <button class="btn" data-target="home">Voltar</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="footer">Feito com carinho.</div>
+  </div>
+
+  <script>
+    // SPA navigation
+    const pages = document.querySelectorAll('.page');
+    function show(id){
+      pages.forEach(p=>p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    // wire nav buttons
+    document.querySelectorAll('[data-target]').forEach(btn=>{
+      btn.addEventListener('click', ()=> show(btn.getAttribute('data-target')));
+    });
+
+    // YouTube button opens in new tab
+    document.getElementById('ytBtn').addEventListener('click', ()=>{
+      window.open('https://www.youtube.com/watch?v=9fmsnPBnNfw','_blank');
+    });
+
+    // Messages data
+    const mensagens = [
+      "Você é incrível, mesmo nos dias difíceis.",
+      "Que seu dia fique mais leve a partir de agora.",
+      "Espero que isso te traga um sorriso.",
+      "Um passo de cada vez já é suficiente.",
+      "Hoje é só um capítulo, não a história inteira.",
+      "Eu gosto muito de você.",
+      "Permita-se descansar quando precisar.",
+      "Você nunca está sozinha." 
+    ];
+
+    function novaMensagem(){
+      const r = Math.floor(Math.random()*mensagens.length);
+      document.getElementById('messageBox').textContent = mensagens[r];
+    }
+    document.getElementById('newMsgBtn').addEventListener('click', novaMensagem);
+
+    // Kitty interactions
+    const kittyLines = [
+      "Miaaau... fica bem, tá?",
+      "Eu tô aqui com você.",
+      "Aceita um ronronar de carinho?",
+      "Você merece calma e aconchego.",
+      "Um abraço quentinho vindo do seu gatinho."
+    ];
+
+    function kittyFala(){
+      const r = Math.floor(Math.random()*kittyLines.length);
+      const msg = document.getElementById('kittyMsg');
+      msg.textContent = kittyLines[r];
+      // pequena animação
+      const k = document.getElementById('kitty');
+      k.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:350});
+    }
+
+    document.getElementById('kitty').addEventListener('click', kittyFala);
+    document.getElementById('petBtn').addEventListener('click', ()=>{
+      // carinho é mais afetuoso
+      document.getElementById('kittyMsg').textContent = 'Purr... (ele gosta muito de você)';
+      const k = document.getElementById('kitty');
+      k.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:420});
+    });
+
+    // accessibility: allow keyboard navigation (enter to activate focused button)
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter'){
+        const el = document.activeElement;
+        if(el && el.classList && el.classList.contains('btn')) el.click();
+      }
+    });
+
+  </script>
+</body>
+</html>
